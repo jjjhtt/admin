@@ -1,4 +1,6 @@
-# vinext-starter
+# 悦家到家运营管理中心
+
+悦家到家小程序的运营管理端，通过服务端代理安全访问 MySQL 后端，提供经营概览、订单、服务、优惠券和用户管理。
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
@@ -12,9 +14,17 @@ Drizzle support.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 npm run build
 ```
+
+本地运行前先启动 `../backend`。管理端环境变量：
+
+- `ADMIN_BACKEND_URL`：后端地址，本地默认 `http://127.0.0.1:3000`
+- `ADMIN_API_KEY`：与后端相同的服务间管理密钥
+
+生产环境由 Sites 提供登录身份，管理请求在服务端校验用户后代理到后端，管理密钥不会发送到浏览器。后端可通过 `ADMIN_ALLOWED_EMAILS` 进一步限制管理员邮箱。
 
 This starter does not use `wrangler.jsonc`.
 
